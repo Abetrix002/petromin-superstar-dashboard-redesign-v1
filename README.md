@@ -1,70 +1,58 @@
-# Visit Detail v5: minimalist
+# Visit Detail v6: v5 clarity + real iconography
 
-Local single-file mock. Open `index.html`. v4.1 is untouched.
-Query params: `?state=ready|issues|empty|loading|error`, `&lang=ar`, `&more=1`, `&lightbox=1`, `&fu=1`, `&menu=1`.
+Local single-file mock. Open `index.html`. v5 and v4.1 are untouched.
+Query params: `?state=ready|issues|empty|loading|error`, `&lang=ar`, `&more=1`, `&lightbox=1`, `&fu=1`, `&menu=1`, `&dev=1` (opens the dev panel).
 
-Feedback: "remove small texts, eyebrow texts and make the design minimalistic instead of making it crowded and cluttered."
+Feedback: "It looks too minimalistic right now. I want it to use good visual iconography too".
 
-## What the page answers
-Was it done, how well, anything to act on, proof. Each question has one place:
-1. **Verdict block** (wine): shop name, one meta line, one verdict sentence, one gold **Create follow-up** button, 3 figures (Checks, Rating, Photos).
-2. **Needs attention**: only failing checks, each with its photo thumbnail. Hidden when all passed.
-3. **Photos**: 4 plain thumbnails. Tap one to open the lightbox.
-4. **Comment**: text plus a text link to show the English translation.
-5. **More details**: one disclosure holding passed checks, task, and timeline.
+## Icon set
+**Lucide** (ISC licence, `icons/LICENSE-lucide.txt`), lucide-static 0.468.0. 39 SVGs are in `icons/` and inlined as one local sprite in `index.html` (no CDN). 24px grid, stroke forced to 1.75px in CSS, round caps and joins. Drawn at 24px, or 20px inline beside text. Never smaller.
+Icons used: package (stock), smile (shop feel), handshake (programme engagement), badge-check (Super Star partner), image (posters), circle-check / triangle-alert / circle-x / circle-minus (pass / attention / fail / not assessed), user, calendar, clock, timer, log-in / log-out (started / completed), map-pin (route stop), camera, message-square, languages, flag, circle-arrow-up (escalate), download (export), share-2, clipboard-check (follow-up), star (rating, filled), medal (tier), list-checks, chevrons, ellipsis, x, refresh-cw, image-off, sparkles (dev panel).
+Also in `icons/` but unused in the page: store, route, trophy, shield-check. Spare. (`check-x` in the sprite is a plain tick path drawn by me, not from Lucide.)
 
-## Removed from v4.1, and why
-| Removed | Why |
-|---|---|
-| Eyebrow "VISIT DETAIL · DAY 7", uppercase "NEEDS ATTENTION FIRST", "Stop" label on the medal, photo source tags | User asked for no eyebrows. Titles are self-explanatory. |
-| Gold medal "06" badge | Decoration. "Stop 6 of 14" is now plain text. |
-| Route progress bar, legend, "5 done / 8 to go" | Not needed to judge the visit. Prev/next remain. |
-| Finding chips repeated in verdict | Duplicated the Needs attention list. |
-| "See what needs attention" ghost button | Second CTA. There is now one primary action. |
-| 4th figure (Tasks done 1/1), 5-star row, time on site, "11 min on site" in meta | Repeated or low-value. Duration is kept in the timeline. |
-| Sticky section tabs with count chips and mini header | A 5-section page does not need navigation. |
-| Filter chips (All/Visit/Task/Shop) and "(4)" counts | 4 photos do not need filtering. |
-| Photo overlay captions, zoom icons, "Linked to" tags | Tiny text over images. Alt text is kept for screen readers. |
-| Status pills per row ("Pass" / "Needs attention" repeated) | The icon and value already say it. |
-| Questionnaire card with "4 need attention" pill plus a separate "1 passed" list | Merged into Needs attention plus the disclosure. |
-| Original/English segmented control and disclaimer card | Replaced by one link. The disclaimer only shows when the translation is open. |
-| Task submissions card with numeral "01" and a duplicate photo | Moved into More details. The photo is already in Photos. |
-| Follow-up side card, timeline card, Activity log | The form is now a dialog opened by the primary button. The timeline is in More details. The activity log was dropped. |
-| Toolbar with Flag / Escalate / Export / Share buttons, mobile bottom bar | One "…" overflow menu. |
-| Breadcrumb "Day 7", Prev/Next with Arabic shop names | "Route plan" back link, "Stop 6 of 14", and icon arrows. |
-| Lightbox zoom, source tag, "Close ✕" glyph | Prev/Next, thumbnails, Close. |
-| Shadows, borders, card-in-card | Plain white rows on a light ground. One gradient only, on the verdict. |
-| Two-column layout | Single column, 960px max, 48px section gaps. |
+## Added vs v5
+| Area | v5 | v6 |
+|---|---|---|
+| Verdict header | text only | Shield emblem (the Super Stars crest shape) with a large status glyph; faint crest watermark; verdict inside a tinted panel with status icon |
+| Meta line | plain text | icons for person, date and time |
+| Key figures | 3 plain numbers | 5 icon tiles: Checks, Rating (star row), Photos, Time on site, Tier (Gold, medal icon; Bronze/Silver/Gold/Platinum colours supported, tier is illustrative mock data) |
+| Checks | only failing ones, round status dots | all 5 checks, worst first. Each row has a tinted tile with the check's own icon, a status pill (icon + word + colour) and a coloured edge. Photo thumb stays on the failing ones |
+| Section headings | text | text plus a tinted icon tile |
+| Comment | text | tile with a translate icon |
+| Empty / error | text | icon tiles, dashed empty cards |
+| More details | passed checks, task, timeline | one disclosure with icon rows (completed by, started, completed, duration, route stop, task) and an icon timeline. Passed checks moved up into Checks |
+| Buttons | text | icons on the primary action, dialog and lightbox buttons |
+| Icon-only buttons | aria-label | aria-label plus a visible 14px+ tooltip on hover and focus (CSS `data-tip`) |
+| Header | solid wine | gold 3px underline from the superstars.petrolubegroup.com palette (black, gold, wine) |
+| Depth | none | 1px borders, soft tinted fills, one soft shadow on the verdict. One gradient (verdict only) as in v5 |
 
-## Rules applied
-- Type scale: 14 (meta) / 16 (body) / 20 (heading and verdict, 18 on mobile) / 36 (title, 28 on mobile). Nothing is below 14px, no uppercase, no letter-spacing.
-- Spacing is on an 8pt grid. Section gaps are 48px (40px on mobile).
-- Brand: wine only on the app bar and verdict, gold only on the primary button, Space Grotesk and Noto Sans Arabic bundled in `fonts/`, no CDN.
-- EN and AR (RTL, with logical CSS properties and mirrored icons).
-- Responsive at 1440, 768 and 390. At 390 the first fold holds the shop, verdict and **Create follow-up**.
-- States: default, issues, empty, loading, error. Also the lightbox, the follow-up dialog, and the overflow menu.
-- Accessibility: AA contrast (muted text #5a5353 on white is about 7:1, light text #f1dede on wine is above 9:1). Visible 3px focus ring. Controls are at least 44px. The menu closes on Esc and returns focus. `prefers-reduced-motion` is respected.
+Brand source: I viewed superstars.petrolubegroup.com (EN). The site is dark, near-black with gold CTA, Space Grotesk, crest logo. I borrowed palette, type and the crest motif only. I did NOT view `/ar/` (see "Not verified").
 
-## Check: no text under 14px
-Script run in the browser over every visible text node's computed style. It flags font-size < 14px, `text-transform: uppercase`, or letter-spacing > 0.5px.
+## Kept from v5
+Single column, one primary action (gold Create follow-up) plus the "…" overflow menu, one disclosure, no eyebrows, no uppercase, no letter-spacing, nothing under 14px, EN and AR RTL (chevrons mirror, layout mirrors), 1440 / 768 / 390, states default, issues, empty, loading, error, lightbox, follow-up dialog, focus ring, reduced motion.
 
-```js
-const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n,bad=[];
-while(n=w.nextNode()){if(!n.textContent.trim())continue;const el=n.parentElement;
- if(el.closest('script,style'))continue;const cs=getComputedStyle(el);
- if(cs.display==='none')continue;
- if(parseFloat(cs.fontSize)<14||cs.textTransform==='uppercase'||parseFloat(cs.letterSpacing)>0.5)bad.push(n.textContent)}
-```
+## v5 gap fixed: state switcher
+It was in the page header at 14px. Now a **floating developer panel** (bottom corner, `Mock states` button, 14px text, 44px target), outside the product layout. Marked `data-dev` and excluded from the checks below. It covers a bit of the page on mobile; it is a demo tool, not part of the design.
 
-Result: **0 violations in all 17 viewport/state combinations** (1440, 768 and 390; default, issues, empty, loading, error, AR, menu, dialog, lightbox). The smallest computed size is 14px. No horizontal overflow at any width. Raw output is in `fontcheck.json`.
+## Checks (browser, computed styles, `fontcheck.json`)
+Run over 3 widths (1440, 768, 390) x 10 states (ready, issues, empty, loading, error, AR, more open, menu open, dialog open, lightbox open) = 30 combos.
+- Text: **0 violations**. Smallest computed font size 16px. No uppercase, no letter-spacing >0.5px.
+- Icons: **all rendered icons >= 20px** (smallest 20px; 45-52 icons per state).
+- Icon contrast: composited icon colour vs the real background, **minimum 4.13:1** (needs 3:1). The verdict gradient is approximated by its lighter end (#881023), which is the worst case for white and light icons.
+- No horizontal overflow in any combo.
 
-Caveats: Arabic strings are illustrative and need native review. Photos are placeholders. Actions are mocked.
-
-## Screenshots (`screenshots/`, all viewed)
+## Screenshots (`screenshots/`)
 - Default: `desktop-1440-default.png`, `tablet-768-default.png`, `mobile-390-fold-default.png`
 - Issues: `desktop-1440-issues.png`, `desktop-1440-issues-more-open.png`, `tablet-768-issues.png`, `mobile-390-issues.png`
 - AR: `desktop-1440-ar-issues.png`, `mobile-390-fold-ar-issues.png`
-- Mobile fold: `mobile-390-fold-issues.png`
+- Mobile fold: `mobile-390-fold-issues.png` (shop, verdict, primary button visible)
 - Lightbox: `desktop-1440-lightbox.png`, `mobile-390-lightbox.png`
-- Other states: `desktop-1440-empty.png`, `-loading.png`, `-error.png`, `-menu.png`, `-followup-dialog.png`
-- Before and after: `before-after-desktop-1440-issues.png`, `before-after-mobile-390-fold-issues.png` (sources: `_before-*.png`)
+- States: `desktop-1440-empty.png`, `-error.png`, `-loading.png`, `-menu.png`, `-followup-dialog.png`, `-devpanel.png`
+- Before (v5) vs after (v6): `before-after-desktop-1440-issues.png`, `before-after-mobile-390-fold-issues.png`
+
+## Not verified
+- `/ar/` of the live site was not opened; Arabic page brand cues are unchecked.
+- Screenshots I looked at: mobile fold (issues), desktop default, issues, AR, empty, more-open, menu, lightbox, tablet issues, both before/after. NOT looked at: error, loading, dialog, devpanel, mobile-390-issues, mobile fold AR/default, mobile lightbox, tablet default. Contrast numbers came from the script for those.
+- No screen reader, keyboard-only or real-device pass. Tooltips are hover and focus only, so touch users rely on aria-label.
+- Arabic strings are illustrative, need native review. Tier is mock data; the real field was not confirmed.
+- Contrast checked in code, not with an external tool. Not deployed to Vercel.
